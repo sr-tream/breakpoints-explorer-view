@@ -1,0 +1,118 @@
+{
+  "name": "breakpoints-explorer-view",
+  "displayName": "Breakpoints explorer view",
+  "publisher": "sr-team",
+  "description": "Show dynamic breakpoints container in Explorer view",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sr-tream/breakpoints-explorer-view.git"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "customBreakpointsView",
+          "name": "Active Breakpoints",
+          "when": "debugBreakpointsExist"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "breakpointsView.refresh",
+        "title": "Refresh Breakpoints View",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "breakpointsView.toggleBreakpoint",
+        "title": "Toggle Breakpoint Enabled/Disabled",
+        "icon": "$(debug-breakpoint)"
+      },
+      {
+        "command": "breakpointsView.removeBreakpoint",
+        "title": "Remove Breakpoint",
+        "icon": "$(close)"
+      },
+      {
+        "command": "breakpointsView.editBreakpoint",
+        "title": "Edit Breakpoint",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "breakpointsView.addFunctionBreakpoint",
+        "title": "Add Function Breakpoint",
+        "icon": "$(add)"
+      },
+      {
+        "command": "breakpointsView.removeAllBreakpoints",
+        "title": "Remove All Breakpoints",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "breakpointsView.addFunctionBreakpoint",
+          "when": "view == customBreakpointsView",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "breakpointsView.refresh",
+          "when": "view == customBreakpointsView",
+          "group": "navigation"
+        },
+        {
+          "command": "breakpointsView.removeAllBreakpoints",
+          "when": "view == customBreakpointsView",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "breakpointsView.editBreakpoint",
+          "when": "view == customBreakpointsView && viewItem == breakpoint",
+          "group": "inline@-1"
+        },
+        {
+          "command": "breakpointsView.toggleBreakpoint",
+          "when": "view == customBreakpointsView && viewItem == breakpoint",
+          "group": "navigation@2"
+        },
+        {
+          "command": "breakpointsView.removeBreakpoint",
+          "when": "view == customBreakpointsView && viewItem == breakpoint",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.46.3",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
